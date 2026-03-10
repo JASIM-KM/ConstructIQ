@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<title>Admin Dashboard</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+<!-- Bootstrap -->
+<link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+body{
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("{% static 'img/construction-bg.jpg' %}");
+    background-size:cover;
+    background-attachment:fixed;
+    font-family:'Poppins',sans-serif;
+    color:white;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    background:rgba(17,24,39,0.95);
+    backdrop-filter:blur(12px);
+    transition:0.3s;
+}
+
+.sidebar .nav-link{
+    padding:12px;
+    margin:6px 10px;
+    border-radius:10px;
+    transition:0.3s;
+    color:#cbd5f5;
+}
+
+.sidebar .nav-link:hover{
+    background:linear-gradient(45deg,#facc15,#f59e0b);
+    color:black!important;
+    transform:translateX(6px);
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    background:rgba(31,41,55,0.9)!important;
+    backdrop-filter:blur(8px);
+}
+
+/* ===== GLASS CARDS ===== */
+.bg-secondary{
+    background:rgba(255,255,255,0.08)!important;
+    backdrop-filter:blur(12px);
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,0.15);
+    transition:0.3s;
+}
+
+.bg-secondary:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 10px 25px rgba(250,204,21,0.3);
+}
+
+.text-primary{ color:#facc15!important; }
+
+/* ===== DROPDOWN ===== */
+.dropdown-menu{
+    background:rgba(31,41,55,0.95);
+    backdrop-filter:blur(10px);
+    border-radius:10px;
+}
+
+.dropdown-item{ color:white; }
+
+.dropdown-item:hover{
+    background:#facc15;
+    color:black;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{ width:6px;}
+::-webkit-scrollbar-thumb{
+    background:#facc15;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container-fluid d-flex p-0">
+
+<!-- SIDEBAR -->
+<div class="sidebar pe-4 pb-3">
+<nav class="navbar navbar-dark">
+
+<h3 class="text-primary m-3">
+<i class="fa fa-user-edit me-2"></i>Admin
+</h3>
+
+<div class="navbar-nav w-100">
+
+<a href="#" class="nav-item nav-link">
+<i class="fa fa-tachometer-alt me-2"></i>Dashboard
+</a>
+
+<a href="{% url 'users_page' %}" class="nav-link">
+<i class="fa fa-users me-2"></i>Users
+</a>
+
+<!-- Engineers -->
+<div class="nav-item dropdown">
+<a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+<i class="fa fa-laptop me-2"></i>Engineers
+</a>
+<div class="dropdown-menu border-0">
+<a href="{% url 'pending_engineers' %}" class="dropdown-item">Pending</a>
+<a href="{% url 'approved_engineers' %}" class="dropdown-item">Approved</a>
+<a href="{% url 'rejected_engineers' %}" class="dropdown-item">Rejected</a>
+</div>
+</div>
+
+<!-- House Categories -->
+<div class="nav-item dropdown">
+<a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+<i class="fa fa-home me-2"></i>House Categories
+</a>
+<div class="dropdown-menu border-0">
+<a href="{% url 'house_category_list' %}" class="dropdown-item">Add / View Categories</a>
+</div>
+</div>
+
+<div class="nav-item dropdown">
+<a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+<i class="fa fa-star me-2"></i>House Features
+</a>
+<div class="dropdown-menu border-0">
+<a href="{% url 'housefeature_list' %}" class="dropdown-item">Add / View Features</a>
+</div>
+</div>
+
+<!-- Materials -->
+<div class="nav-item dropdown">
+<a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+<i class="fa fa-box me-2"></i>Materials
+</a>
+<div class="dropdown-menu border-0">
+<a href="{% url 'productcategory_list' %}" class="dropdown-item">Add Categories</a>
+<a href="{% url 'product_add' %}" class="dropdown-item">Add Products</a>
+<a href="{% url 'product_list' %}" class="dropdown-item">View Products</a>
+</div>
+</div>
+
+<a href="#" class="nav-link">
+<i class="fa fa-calendar me-2"></i>Bookings
+</a>
+
+<a href="#" class="nav-link">
+<i class="fa fa-shopping-cart me-2"></i>Orders
+</a>
+
+<a href="#" class="nav-link">
+<i class="fa fa-sign-out-alt me-2"></i>Logout
+</a>
+
+</div>
+</nav>
+</div>
+
+<!-- CONTENT -->
+<div class="content w-100">
+
+<nav class="navbar px-4 py-2">
+<a href="#" class="sidebar-toggler text-white fs-4">
+<i class="fa fa-bars"></i>
+</a>
+</nav>
+
+{% block content %}
+
+<div class="container-fluid pt-4 px-4">
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="bg-secondary p-4 text-center">
+<i class="fa fa-users fa-2x text-primary mb-2"></i>
+<h6>Total Users</h6>
+<h3 class="fw-bold">{{ user_count }}</h3>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="bg-secondary p-4 text-center">
+<i class="fa fa-user-cog fa-2x text-primary mb-2"></i>
+<h6>Engineers</h6>
+<h3 class="fw-bold">{{ engineer_count }}</h3>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="bg-secondary p-4 text-center">
+<i class="fa fa-box fa-2x text-primary mb-2"></i>
+<h6>Materials</h6>
+<h3 class="fw-bold">{{ material_count }}</h3>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="bg-secondary p-4 text-center">
+<i class="fa fa-money-bill fa-2x text-primary mb-2"></i>
+<h6>Revenue</h6>
+<h3 class="fw-bold">₹{{ revenue }}</h3>
+</div>
+</div>
+
+</div>
+</div>
+
+{% endblock %}
+
+</div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Sidebar Toggle -->
+<script>
+document.querySelector(".sidebar-toggler").onclick=function(){
+document.querySelector(".sidebar").classList.toggle("d-none");
+}
+</script>
+
+</body>
+</html>
