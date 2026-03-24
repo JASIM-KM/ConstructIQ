@@ -77,3 +77,4 @@ class WorkImages(models.Model):
     )
 
     image = models.ImageField(upload_to="work_images/")
+    

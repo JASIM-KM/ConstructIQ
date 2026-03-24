@@ -39,7 +39,7 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('MyApp.urls')),
+    path('userapp/',include("MyApp.urls")),
     path('AdminApp/',include('AdminApp.urls')),
 
     # Swagger URLs
@@ -47,4 +47,5 @@ urlpatterns = [
     path('redoc/', schema_view.with_ui('redoc', cache_timeout=0)),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
 
